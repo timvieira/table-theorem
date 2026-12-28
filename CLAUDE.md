@@ -22,7 +22,7 @@ Config lives in `blog.toml` (`build=false`, serves `.` on port 8768). The `blog`
 
 ## CSS
 
-Base styles load from `/blog/css/blog.css` (root-relative). On GitHub Pages this resolves because the blog lives on the same domain (`timvieira.github.io`). Locally, the `blog dev` proxy handles it. Article-specific styles are inline in `index.html`.
+The frame (bar, heading with its critter, closing crowd) is copied from the blog's `template.html`. Three layers of styles, lowest first: `/blog/css/blog.css`, this page's inline styles (`@layer post`), then the look shared with the homepage and the blog, `/critters/frame.css` and `/critters/article.css` (from the `timvieira.github.com` repo), which wins. `/critters/critters.js` draws the critters. All are root-relative: on GitHub Pages they resolve because everything is on `timvieira.github.io`; locally, the `blog dev` proxy handles them. The controls sit under the scene (`#side-panel`, in `article.css`).
 
 ## Deployment
 
@@ -41,7 +41,7 @@ Tests require Puppeteer installed at `/tmp/node_modules/puppeteer`.
 
 ## Style conventions
 
-- **Font**: EB Garamond, matching the blog (timvieira.github.io/blog)
+- **Font**: Libre Caslon Text, with Jost for headings, matching the blog (timvieira.github.io/blog)
 - **Writing**: understated tone, no dorky capitalization, no cliche quotes
 - **Em-dashes**: tight, no spaces—like this
 - **Spelling**: American English (optimize, color, stabilize)

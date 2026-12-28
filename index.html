@@ -4,18 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="author" content="Tim Vieira">
-<link rel="icon" href="data:,">
-<title>The Wobbly Table Theorem—Graduate Descent</title>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/blog/css/blog.css">
+<link rel="icon" href="/critters/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/critters/icon.png" sizes="32x32" type="image/png">
+<title>The Wobbly Table Theorem</title>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@900&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<!-- Lowest first: the blog's styles for articles, this page's own, then the look shared with the homepage and the blog, which wins. -->
 <style>
+  @layer blog, post;
+  @import url(/blog/css/blog.css) layer(blog);
+</style>
+<style>
+@layer post {
   html {
     overflow-x: hidden;           /* prevent horizontal scrollbar */
   }
   body {
     overflow-x: visible !important; /* let side-panel paint in the margin */
-    background-color: #f6f1ea;
-    font-family: 'EB Garamond', 'PT Serif', Georgia, serif;
   }
   /* Prevent any blog ancestor from clipping the side-panel */
   #main, #content, #content > div,
@@ -154,7 +158,8 @@
   }
   #leg-indicators {
     display: flex;
-    gap: 12px;
+    flex-wrap: wrap;
+    gap: 0 12px;
     justify-content: center;
   }
   .leg-indicator {
@@ -205,34 +210,30 @@
       width: 100%;
     }
   }
+}
 </style>
+<link rel="stylesheet" href="/critters/frame.css">
+<link rel="stylesheet" href="/critters/article.css">
 </head>
 <body>
 
-<header role="banner"><hgroup>
-  <h1><a href="https://timvieira.github.io/blog/index.html">Graduate Descent</a></h1>
-  <nav role="navigation">
-    <a href="https://timvieira.github.io/">About</a>
-    <a href="https://timvieira.github.io/blog/index.html">Archive</a>
-  </nav>
-</hgroup></header>
+<div id="inside">
+<!-- The bar, the heading's critter and the crowd at the end are the blog's (template.html in timvieira/blog); they and article.css load from the homepage, /critters/. -->
+<nav id="doors" aria-label="Sections"><canvas id="guide" data-act="guide" data-size="fit" aria-hidden="true"></canvas><div class="wrap"><a id="home" href="https://timvieira.github.io/" aria-label="Tim Vieira, home"><canvas data-act="badge" data-size="452x262" style="aspect-ratio:452/262"></canvas></a><a href="https://timvieira.github.io/#papers">Papers</a><a href="https://timvieira.github.io/blog/" aria-current="true">Blog</a><a href="https://timvieira.github.io/#about">About</a><a href="https://timvieira.github.io/#fun">Fun</a></div></nav>
 
-<div id="main">
-<div id="content">
-<div>
-<article class="hentry" role="article">
-  <header>
-    <h1 class="entry-title">The Wobbly Table Theorem</h1>
-    <p class="meta">
-      <time datetime="2026-03-31" pubdate>Mar 31, 2026</time>
-      <span class="byline author vcard">by <span class="fn">Tim Vieira</span></span>
-      <br>
-      <span class="tags">
-        <a class="tag" href="https://timvieira.github.io/blog/index.html#tag=math">math</a>
-        <a class="tag" href="https://timvieira.github.io/blog/index.html#tag=visualization">visualization</a>
-        <a class="tag" href="https://timvieira.github.io/blog/index.html#tag=interactive">interactive</a>
-      </span>
-    </p>
+<main class="wrap">
+<article class="post">
+  <header class="top">
+    <canvas data-post="The Wobbly Table Theorem" aria-hidden="true"></canvas>
+    <div class="say">
+      <h1 class="entry-title">The Wobbly Table Theorem</h1>
+      <p>
+        <time datetime="2026-03-31">March 31, 2026</time>
+        <a href="https://timvieira.github.io/blog/#tag=math">math</a>
+        <a href="https://timvieira.github.io/blog/#tag=visualization">visualization</a>
+        <a href="https://timvieira.github.io/blog/#tag=interactive">interactive</a>
+      </p>
+    </div>
   </header>
   <div class="entry-content">
 
@@ -315,10 +316,10 @@
         <circle cx="30" cy="170" r="10" fill="#c49a3a"/>
         <circle cx="170" cy="170" r="10" fill="#7b6fa0"/>
         <!-- Labels -->
-        <text x="185" y="35" font-family="EB Garamond, Georgia, serif" font-size="16" fill="#c25a4e" font-weight="575">A</text>
-        <text x="8" y="35" font-family="EB Garamond, Georgia, serif" font-size="16" fill="#4a9a8f" font-weight="575">B</text>
-        <text x="8" y="180" font-family="EB Garamond, Georgia, serif" font-size="16" fill="#c49a3a" font-weight="575">C</text>
-        <text x="185" y="180" font-family="EB Garamond, Georgia, serif" font-size="16" fill="#7b6fa0" font-weight="575">D</text>
+        <text x="185" y="35" font-family="Libre Caslon Text, Georgia, serif" font-size="16" fill="#c25a4e" font-weight="575">A</text>
+        <text x="8" y="35" font-family="Libre Caslon Text, Georgia, serif" font-size="16" fill="#4a9a8f" font-weight="575">B</text>
+        <text x="8" y="180" font-family="Libre Caslon Text, Georgia, serif" font-size="16" fill="#c49a3a" font-weight="575">C</text>
+        <text x="185" y="180" font-family="Libre Caslon Text, Georgia, serif" font-size="16" fill="#7b6fa0" font-weight="575">D</text>
         <!-- Rotation arrow -->
         <defs>
           <marker id="arrowhead" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto">
@@ -326,7 +327,7 @@
           </marker>
         </defs>
         <path d="M 170 -5 A 35 35 0 0 1 207 33" fill="none" stroke="#999" stroke-width="1.2" marker-end="url(#arrowhead)"/>
-        <text x="199" y="5" font-family="EB Garamond, Georgia, serif" font-size="15" fill="#999">90°</text>
+        <text x="199" y="5" font-family="Libre Caslon Text, Georgia, serif" font-size="15" fill="#999">90°</text>
       </svg>
       <div>
         <p style="text-align:center; margin: 0;">
@@ -382,7 +383,10 @@ window.MathJax = {
       });
     }
   },
+  // Loaded up front: fetched on first use, \color sometimes failed when the page and the chart labels were typeset at the same time.
+  loader: { load: ['[tex]/color'] },
   tex: {
+    packages: { '[+]': ['color'] },
     inlineMath: [['$','$']], displayMath: [['$$','$$']],
     processEscapes: true,
   },
@@ -1709,9 +1713,12 @@ window.addEventListener('resize', () => {
 
   </div><!-- .entry-content -->
 </article>
+</main>
+
+<footer><button type="button" class="poke parade" style="margin:0" aria-label="Make the crowd jump"><canvas data-act="parade" data-size="autox120"></canvas></button></footer>
 </div>
-</div><!-- #content -->
-</div><!-- #main -->
+<noscript><style>canvas,footer{display:none!important}</style></noscript>
+<script src="/critters/critters.js"></script>
 
 </body>
 </html>
